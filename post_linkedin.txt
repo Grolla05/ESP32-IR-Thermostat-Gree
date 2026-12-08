@@ -1,0 +1,25 @@
+Meu termostato de Arduino virou um termostato de verdade: agora ele controla o ar-condicionado. 🌡️❄️
+
+O projeto começou como um Thermostat em Arduino, com potenciômetro simulando o sensor e um buzzer de alarme. Nesta versão, um ESP32 lê um sensor DS18B20 e liga/desliga o ar-condicionado Gree por infravermelho, como se fosse o controle remoto.
+
+O que tem no projeto:
+• Controle com histerese de ±0,5 °C, para não ficar ligando e desligando a cada décimo de grau
+• Tempo mínimo de 3 minutos entre comandos, para proteger o compressor
+• Estado suposto do AC (malha aberta) sincronizado com o controle original por um receptor IR
+• Filtro do sensor que descarta os erros clássicos do DS18B20 (-127 °C e 85 °C) e saltos absurdos
+• Falha segura: sem leitura válida por 5 minutos, o AC é desligado
+• Dashboard web e API JSON servidos pelo próprio ESP32, botões físicos e tela OLED
+• Ferramenta para capturar o controle original e descobrir a variante do protocolo Gree
+• Lógica separada do hardware, com 58 testes automatizados (Unity)
+• CI no GitHub Actions compilando o firmware para ESP32 a cada push
+• Esquemático no LTspice, com o LED IR chaveado por transistor (~100 mA de pico)
+
+O que mais me chamou atenção: o ar-condicionado nunca responde. O ESP32 só pode supor o estado dele, então toda a lógica precisa ser pensada em malha aberta.
+
+Próximo passo: comprar o receptor IR, o LED de 940 nm e o DS18B20, montar e testar no ar-condicionado real.
+
+Código, esquemático e lista de materiais no GitHub: https://github.com/Grolla05/ESP32-IR-Thermostat-Gree
+
+[adicionar foto/vídeo da montagem]
+
+#ESP32 #Arduino #IoT #Infravermelho #Termostato #Embedded #EngenhariaDeControleEAutomação #Maker #Portfólio
