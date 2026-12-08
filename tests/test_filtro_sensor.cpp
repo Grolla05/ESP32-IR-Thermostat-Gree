@@ -109,7 +109,7 @@ static void test_validade_sobrevive_ao_overflow() {
   FiltroSensor f;
   const uint32_t t0 = 0xFFFFFFFFUL - 1000UL;
   f.amostra(24.0f, t0);
-  TEST_ASSERT_TRUE(f.valido(t0 + 10000UL));  // já deu a volta
+  TEST_ASSERT_TRUE(f.valido((uint32_t)(t0 + 10000U)));  // já deu a volta
 }
 
 static void test_reset_limpa_tudo() {
