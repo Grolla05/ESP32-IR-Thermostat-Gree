@@ -1,0 +1,23 @@
+Version 4
+SymbolType BLOCK
+RECTANGLE Normal 0 -48 208 160
+TEXT 8 0 Left 2 DQ
+TEXT 8 48 Left 2 VDD
+TEXT 8 112 Left 2 GND
+TEXT 136 0 Center 2 DS18B20
+TEXT 136 28 Center 2 1-Wire
+TEXT 136 56 Center 2 sonda
+WINDOW 0 136 96 Center 2
+WINDOW 3 136 124 Center 2
+SYMATTR Prefix X
+SYMATTR Value DS18B20
+SYMATTR Description Sensor de temperatura digital 1-Wire
+PIN 0 0 NONE 0
+PINATTR PinName DQ
+PINATTR SpiceOrder 1
+PIN 0 48 NONE 0
+PINATTR PinName VDD
+PINATTR SpiceOrder 2
+PIN 0 112 NONE 0
+PINATTR PinName GNDP
+PINATTR SpiceOrder 3
